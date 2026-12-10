@@ -2,9 +2,9 @@
 
 Give Claude Code a raw take of you talking. Get back a vertical video with the pauses, "um"s and retakes cut out, word-timed captions and sound at the right level.
 
-<img src="docs/demo.gif" alt="A rendered result: animated bars above a horizontal take, word-by-word captions in between" width="320">
+<img src="docs/demo.gif" alt="Side by side: the raw take with long pauses, 11.1 s, and the edited video with captions and a punch zoom, 5.8 s" width="450">
 
-The demo above is a synthetic sample: a macOS `say` voice over a drawn figure. The raw take is 17.4 s with long pauses, an "um" and a restarted sentence. The edit is 9.4 s.
+The raw take has long pauses, an "um" and a restarted sentence. The edit has none of them, plus word-timed captions and a punch zoom. Stock video from Pexels with a synthetic voice ([credits](docs/CREDITS.md)).
 
 ## What it does
 
