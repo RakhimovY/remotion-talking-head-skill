@@ -1,4 +1,4 @@
-// Everything here is timed by his words, copied from the transcript. Never by typed seconds.
+// Everything here is timed by the spoken words, copied from the transcript. Never by typed seconds.
 export const config = {
   // punch zoom 1 -> 1.08 on this word, held to the end of its sentence
   zoom: [] as string[],

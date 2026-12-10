@@ -40,7 +40,7 @@ A misheard word is fixed in `raw/take.mp4.words.json` (the `text` field), then c
 **Direct.** Edit `src/config.ts`. Everything is placed by a word or phrase from the kept text; the first match counts, so use a longer phrase to reach a later one. No b-roll or sounds from the user: use zooms only.
 
 - `zoom`: punch zoom on the word that carries the point.
-- `broll`: picture or clip over the top half while he talks about it.
+- `broll`: picture or clip over the top half while the speaker talks about it.
 - `sfx`: first run `node scripts/loudness.mjs sfx raw/pop.wav public/pop.wav`.
 - `hideCaptions`: phrases the screen already shows.
 
