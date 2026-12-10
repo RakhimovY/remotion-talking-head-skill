@@ -1,7 +1,7 @@
 import {spring, useCurrentFrame} from "remotion";
 import {captions, FPS} from "./words";
 
-// The room above a horizontal take. This is a starting point: replace it with what he is talking about.
+// The room above a horizontal take. This is a starting point: replace it with what the speaker is talking about.
 // Here every spoken word adds a bar, and a new sentence starts over.
 export const Scene = ({height}: {height: number}) => {
   const frame = useCurrentFrame();
