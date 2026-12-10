@@ -1,0 +1,6 @@
+node_modules/
+out/
+raw/
+template/public/*
+!template/public/.gitkeep
+.DS_Store
