@@ -27,6 +27,8 @@ The first run downloads whisper.cpp and a 1.6 GB model.
 node scripts/cut.mjs raw/take.mp4
 ```
 
+It also writes `out/video.srt`, subtitles timed to the cut video, for the user to upload with it.
+
 Read what it prints: every retake and filler it removed, then the kept text. The kept text must read as one clean script.
 
 | You see | Rerun with |

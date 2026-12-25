@@ -1,10 +1,11 @@
 // Cut the pauses, fillers and retakes out of one take, by waveform and words.
 //   node scripts/cut.mjs raw/take.mp4 [--from "first words"] [--to "last words"] [--drop "words"]... [--no-retakes]
 // Reads raw/take.mp4.words.json (scripts/transcribe.mjs). Writes public/take.mp4 (picture, 30 fps),
-// public/voice.wav (cut speech at -17 LUFS) and src/edit.json (kept parts with startFrom/endAt, retimed captions).
+// public/voice.wav (cut speech at -17 LUFS) src/edit.json (kept parts with startFrom/endAt, retimed captions) and out/video.srt (subtitles).
 // Pieces are named by their words, never by typed seconds.
+import {createTikTokStyleCaptions, serializeSrt} from "@remotion/captions";
 import {execFileSync} from "node:child_process";
-import {readFileSync, rmSync, writeFileSync} from "node:fs";
+import {mkdirSync, readFileSync, rmSync, writeFileSync} from "node:fs";
 import {duration, ffmpeg, loudness, norm} from "./lib.mjs";
 
 const FPS = 30;
@@ -204,6 +205,11 @@ writeFileSync("src/edit.json", JSON.stringify({
   parts: parts.map(([a, b]) => ({startFrom: +(a / FPS).toFixed(3), endAt: +(b / FPS).toFixed(3)})),
   captions,
 }, null, 2) + "\n");
+
+// subtitle file for upload: a new cue after every sentence, or once a cue runs past 3 s
+const {pages} = createTikTokStyleCaptions({captions, combineTokensWithinMilliseconds: 3000});
+mkdirSync("out", {recursive: true});
+writeFileSync("out/video.srt", serializeSrt({lines: pages.map((p) => [{text: p.text, startMs: p.startMs, endMs: p.tokens.at(-1).toMs}])}) + "\n");
 
 for (const why of ["retake", "filler", "drop"]) {
   const gone = words.filter((w) => removed.get(w) === why);

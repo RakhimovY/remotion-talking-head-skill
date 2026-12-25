@@ -14,6 +14,7 @@ The raw take has long pauses, an "um" and a restarted sentence. The edit has non
 - Sets speech to -17 LUFS and the final file to -14 LUFS.
 - Renders 1080x1920 at 30 fps with captions, punch zooms, b-roll and sound effects, each placed on a word.
 - Shows you the edit in Remotion Studio before it renders.
+- Writes `out/video.srt`, subtitles timed to the cut video, ready to upload with it.
 
 ## Install
 
