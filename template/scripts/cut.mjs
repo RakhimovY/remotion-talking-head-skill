@@ -1,7 +1,8 @@
 // Cut the pauses, fillers and retakes out of one take, by waveform and words.
 //   node scripts/cut.mjs raw/take.mp4 [--from "first words"] [--to "last words"] [--drop "words"]... [--no-retakes]
 // Reads raw/take.mp4.words.json (scripts/transcribe.mjs). Writes public/take.mp4 (picture, 30 fps),
-// public/voice.wav (cut speech at -17 LUFS) src/edit.json (kept parts with startFrom/endAt, retimed captions) and out/video.srt (subtitles).
+// public/voice.wav (cut speech at -17 LUFS), src/edit.json (kept parts with startFrom/endAt, retimed captions)
+// and out/video.srt (subtitles).
 // Pieces are named by their words, never by typed seconds.
 import {createTikTokStyleCaptions, serializeSrt} from "@remotion/captions";
 import {execFileSync} from "node:child_process";
